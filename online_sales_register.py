@@ -27,7 +27,7 @@ class OnlineSalesRegisterCollector:
         self.__number_items += 1
 
     def delete_item_from_check(self, name):
-        self.name = name
+        
 
         if name not in self.name_items:
             raise NameError('Позиция отсутствует в чеке')
@@ -51,10 +51,9 @@ class OnlineSalesRegisterCollector:
         for i in self.__name_items:
             if self.__tax_rate[i] == 20:
                 twenty_percent_tax.append(i)
-                if self.__number_items > 10:
-                    total.append((self.__item_price[i])*0.2-(self.__item_price[i])*0.2*0.1)
-                else:
-                    total.append((self.__item_price[i])*0.2)
+                total.append(self.__item_price[i]*0.2)
+        if self.__number_items > 10:
+            return sum(total)*0.9        
         return sum(total)
 
     def ten_percent_tax_calculation(self):
@@ -63,36 +62,46 @@ class OnlineSalesRegisterCollector:
         for i in self.__name_items:
             if self.__tax_rate[i] == 10:
                 ten_percent_tax.append(i)
-                if self.__number_items > 10:
-                    total.append((self.__item_price[i])*0.1-(self.__item_price[i])*0.1*0.1)
-                else:
-                    total.append((self.__item_price[i])*0.1 )
+                total.append(self.__item_price[i]*0.1)
+        if self.__number_items > 10:
+            return sum(total)*0.9                    
         return sum(total)
     
     def total_tax(self):
-        return  on.twenty_percent_tax_calculation() + on.ten_percent_tax_calculation()
+        return  self.twenty_percent_tax_calculation() + self.ten_percent_tax_calculation()
 
     @staticmethod
     def get_telephone_number(telephone_number):
         
-            if isinstance(telephone_number, float) :
-                raise ValueError('Необходимо ввести цифры')
+        if not isinstance(telephone_number, int) :
+            raise ValueError('Необходимо ввести цифры')
             
-            if len(str(telephone_number)) != 10:
-                raise ValueError('Необходимо ввести 10 цифр после "+7"')
+        if len(str(telephone_number)) != 10:
+            raise ValueError('Необходимо ввести 10 цифр после "+7"')
         
-            return (f'+7{telephone_number}')
+        return (f'+7{telephone_number}')
             
 
 on = OnlineSalesRegisterCollector()
 
-# on.add_item_to_cheque('молоко')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
 # on.add_item_to_cheque('кола')
-# on.add_item_to_cheque('кефир')
-# print(on.name_items)
-# print(on.number_items)
+on.add_item_to_cheque('кола')
+on.add_item_to_cheque('кола')
+
+on.add_item_to_cheque('кефир')
+on.delete_item_from_check('кола')
+print(on.name_items)
+print(on.number_items)
 # print(on.check_amount(),'check_amount')
-# print(on.twenty_percent_tax_calculation(),'twenty')
-# print(on.ten_percent_tax_calculation(),'ten')
+print(on.twenty_percent_tax_calculation(),'twenty')
+print(on.ten_percent_tax_calculation(),'ten')
 # print(on.total_tax())
-print(on.get_telephone_number(55))
+# print(on.get_telephone_number(9699790981))
